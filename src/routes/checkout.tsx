@@ -71,22 +71,20 @@ function CheckoutPage() {
     if (!values) return;
 
     setSubmitting(true);
-    const { data, error } = await supabase
-      .from("orders")
-      .insert({
-        customer_name: values.name,
-        phone: values.phone,
-        address: values.address,
-        product_list: lines.map((line) => ({
-          id: line.id,
-          name: line.name,
-          price: line.price,
-          quantity: line.quantity,
-        })),
-        total_price: total,
-      })
-      .select("id")
-      .maybeSingle();
+    const orderId = crypto.randomUUID();
+    const { error } = await supabase.from("orders").insert({
+      id: orderId,
+      customer_name: values.name,
+      phone: values.phone,
+      address: values.address,
+      product_list: lines.map((line) => ({
+        id: line.id,
+        name: line.name,
+        price: line.price,
+        quantity: line.quantity,
+      })),
+      total_price: total,
+    });
     setSubmitting(false);
 
     if (error) {
@@ -97,7 +95,7 @@ function CheckoutPage() {
     window.sessionStorage.setItem(
       LAST_ORDER_KEY,
       JSON.stringify({
-        id: data?.id ?? "",
+        id: orderId,
         name: values.name,
         phone: values.phone,
         address: values.address,
