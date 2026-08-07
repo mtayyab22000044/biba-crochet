@@ -54,9 +54,9 @@ function HomePage() {
           <h1 className="mt-5 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
             Crochet pieces made slowly, stitch by stitch.
           </h1>
-          <p className="mt-5 max-w-md text-base text-muted-foreground">
+          <p className="mt-5 max-w-md whitespace-pre-line text-base text-muted-foreground">
             Bags, cardigans, baby gifts and cosy home things — crocheted by hand in warm, natural
-            yarns. {SHOP_SLOGAN}.
+            yarns.{"\u00a0"}\n{SHOP_SLOGAN}.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
