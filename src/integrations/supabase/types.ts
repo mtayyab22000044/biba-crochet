@@ -18,59 +18,244 @@ export type Database = {
         Row: {
           address: string
           customer_name: string
+          customer_notes: string | null
+          discount: number
+          email: string | null
           id: string
           order_date: string
+          order_status: string
+          payment_method: string
           phone: string
+          postal_code: string | null
+          present_address: Json
           product_list: Json
+          shipping_address: Json
+          shipping_fee: number
           total_price: number
+          transaction_id: string | null
+          user_id: string | null
         }
         Insert: {
           address: string
           customer_name: string
+          customer_notes?: string | null
+          discount?: number
+          email?: string | null
           id?: string
           order_date?: string
+          order_status?: string
+          payment_method?: string
           phone: string
+          postal_code?: string | null
+          present_address?: Json
           product_list?: Json
+          shipping_address?: Json
+          shipping_fee?: number
           total_price?: number
+          transaction_id?: string | null
+          user_id?: string | null
         }
         Update: {
           address?: string
           customer_name?: string
+          customer_notes?: string | null
+          discount?: number
+          email?: string | null
           id?: string
           order_date?: string
+          order_status?: string
+          payment_method?: string
           phone?: string
+          postal_code?: string | null
+          present_address?: Json
           product_list?: Json
+          shipping_address?: Json
+          shipping_fee?: number
           total_price?: number
+          transaction_id?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
       products: {
         Row: {
+          bestseller: boolean
+          category: string
           created_at: string
           description: string | null
+          discount_percentage: number
+          featured: boolean
           id: string
           image_url: string | null
           name: string
+          original_price: number | null
           price: number
+          sale_active: boolean
+          sale_price: number | null
           stock: number
         }
         Insert: {
+          bestseller?: boolean
+          category?: string
           created_at?: string
           description?: string | null
+          discount_percentage?: number
+          featured?: boolean
           id?: string
           image_url?: string | null
           name: string
+          original_price?: number | null
           price?: number
+          sale_active?: boolean
+          sale_price?: number | null
           stock?: number
         }
         Update: {
+          bestseller?: boolean
+          category?: string
           created_at?: string
           description?: string | null
+          discount_percentage?: number
+          featured?: boolean
           id?: string
           image_url?: string | null
           name?: string
+          original_price?: number | null
           price?: number
+          sale_active?: boolean
+          sale_price?: number | null
           stock?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          present_address: Json
+          saved_shipping_addresses: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          present_address?: Json
+          saved_shipping_addresses?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          present_address?: Json
+          saved_shipping_addresses?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          approved: boolean
+          created_at: string
+          customer_name: string
+          featured: boolean
+          id: string
+          image_url: string | null
+          product_id: string
+          rating: number
+          review_text: string | null
+          user_id: string | null
+          verified_purchase: boolean
+        }
+        Insert: {
+          approved?: boolean
+          created_at?: string
+          customer_name: string
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          product_id: string
+          rating: number
+          review_text?: string | null
+          user_id?: string | null
+          verified_purchase?: boolean
+        }
+        Update: {
+          approved?: boolean
+          created_at?: string
+          customer_name?: string
+          featured?: boolean
+          id?: string
+          image_url?: string | null
+          product_id?: string
+          rating?: number
+          review_text?: string | null
+          user_id?: string | null
+          verified_purchase?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_settings: {
+        Row: {
+          easypaisa_account_name: string
+          easypaisa_account_number: string
+          id: boolean
+          jazzcash_account_name: string
+          jazzcash_account_number: string
+          max_discount: number
+          retailer_email: string
+          sale_enabled: boolean
+          sale_end_date: string
+          sale_start_date: string
+          shipping_fee: number
+          updated_at: string
+          whatsapp_number: string
+        }
+        Insert: {
+          easypaisa_account_name?: string
+          easypaisa_account_number?: string
+          id?: boolean
+          jazzcash_account_name?: string
+          jazzcash_account_number?: string
+          max_discount?: number
+          retailer_email?: string
+          sale_enabled?: boolean
+          sale_end_date?: string
+          sale_start_date?: string
+          shipping_fee?: number
+          updated_at?: string
+          whatsapp_number?: string
+        }
+        Update: {
+          easypaisa_account_name?: string
+          easypaisa_account_number?: string
+          id?: boolean
+          jazzcash_account_name?: string
+          jazzcash_account_number?: string
+          max_discount?: number
+          retailer_email?: string
+          sale_enabled?: boolean
+          sale_end_date?: string
+          sale_start_date?: string
+          shipping_fee?: number
+          updated_at?: string
+          whatsapp_number?: string
         }
         Relationships: []
       }
@@ -95,18 +280,72 @@ export type Database = {
         }
         Relationships: []
       }
+      wishlist_items: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wishlist_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       claim_admin: { Args: never; Returns: boolean }
+      get_public_shop_settings: {
+        Args: never
+        Returns: {
+          easypaisa_account_name: string
+          easypaisa_account_number: string
+          jazzcash_account_name: string
+          jazzcash_account_number: string
+          max_discount: number
+          sale_enabled: boolean
+          sale_end_date: string
+          sale_start_date: string
+          shipping_fee: number
+          whatsapp_number: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      track_order: {
+        Args: { _order_id: string; _phone: string }
+        Returns: {
+          id: string
+          order_date: string
+          order_status: string
+          product_list: Json
+          total_price: number
+        }[]
       }
     }
     Enums: {
