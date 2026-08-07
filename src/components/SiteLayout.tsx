@@ -6,6 +6,7 @@ import { useCart } from "@/lib/cart";
 import {
   SHOP_INSTAGRAM_HREF,
   SHOP_NAME,
+  SHOP_PHONE,
   SHOP_PHONE_HREF,
   SHOP_SLOGAN,
 } from "@/lib/shop";
@@ -74,7 +75,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               className="flex items-center gap-2 transition-colors hover:text-foreground"
             >
               <Phone className="size-4 text-primary" aria-hidden />
-              <span className="text-sm">+92 332 998643</span>
+              <span className="text-sm">{SHOP_PHONE}</span>
             </a>
             <a
               href={SHOP_INSTAGRAM_HREF}
