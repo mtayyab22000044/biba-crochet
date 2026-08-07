@@ -1,4 +1,4 @@
-import type { CartLine } from "./shop";
+import type { CartLine, PaymentMethod } from "./shop";
 
 export { buildWhatsappUrl, formatPrice, productImage } from "./shop";
 
@@ -8,9 +8,17 @@ export type StoredOrder = {
   id: string;
   name: string;
   phone: string;
+  email?: string;
   address: string;
+  shippingAddress?: string;
   lines: CartLine[];
+  subtotal: number;
+  discount: number;
+  shipping: number;
   total: number;
+  paymentMethod: PaymentMethod;
+  transactionId?: string;
+  status?: string;
 };
 
 export function readLastOrder(): StoredOrder | null {
