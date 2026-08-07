@@ -67,7 +67,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <p className="font-display text-base text-foreground">{SHOP_NAME}</p>
           <p className="flex items-center gap-2 whitespace-pre-line">
             <Heart className="size-4 shrink-0 text-primary" aria-hidden />
-            {SHOP_SLOGAN}
+            {SHOP_SLOGAN}{"\n"}
           </p>
           <div className="flex items-center gap-4">
             <a

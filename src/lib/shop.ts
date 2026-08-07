@@ -1,5 +1,5 @@
 export const SHOP_NAME = "Biba Crochet";
-export const SHOP_SLOGAN = "We made with love\n";
+export const SHOP_SLOGAN = "We made with love";
 export const WHATSAPP_NUMBER = "923328711125";
 export const SHOP_PHONE = "+92 332998643";
 export const SHOP_PHONE_HREF = "tel:+92332998643";
