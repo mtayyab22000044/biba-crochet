@@ -1,9 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Heart, Instagram, Phone, ShoppingBag } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { useCart } from "@/lib/cart";
-import { SHOP_NAME, SHOP_SLOGAN } from "@/lib/shop";
+import {
+  SHOP_INSTAGRAM_HREF,
+  SHOP_NAME,
+  SHOP_PHONE_HREF,
+  SHOP_SLOGAN,
+} from "@/lib/shop";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { count } = useCart();
