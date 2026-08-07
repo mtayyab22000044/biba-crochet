@@ -2,6 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Heart, Instagram, Phone, ShoppingBag } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { FloatingWhatsapp } from "@/components/FloatingWhatsapp";
+import { SaleBanner } from "@/components/SaleBanner";
 import { useCart } from "@/lib/cart";
 import {
   SHOP_INSTAGRAM_HREF,
@@ -16,6 +18,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <SaleBanner />
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <Link to="/" className="group flex items-center gap-3">
@@ -38,6 +41,27 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               activeOptions={{ exact: true }}
             >
               Shop
+            </Link>
+            <Link
+              to="/sale"
+              className="rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              activeProps={{ className: "bg-secondary text-foreground" }}
+            >
+              Sale
+            </Link>
+            <Link
+              to="/track"
+              className="hidden rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:block"
+              activeProps={{ className: "bg-secondary text-foreground" }}
+            >
+              Track
+            </Link>
+            <Link
+              to="/profile"
+              className="hidden rounded-full px-3 py-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:block"
+              activeProps={{ className: "bg-secondary text-foreground" }}
+            >
+              Account
             </Link>
             <Link
               to="/admin"
@@ -89,6 +113,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+
+      <FloatingWhatsapp />
     </div>
   );
 }
