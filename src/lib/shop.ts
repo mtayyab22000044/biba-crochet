@@ -1,5 +1,5 @@
 export const SHOP_NAME = "Biba Crochet";
-export const SHOP_SLOGAN = "We made with love";
+export const SHOP_SLOGAN = "We made with love\n\n\n";
 export const WHATSAPP_NUMBER = "923328711125";
 
 export type Product = {
