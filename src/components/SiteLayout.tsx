@@ -62,12 +62,30 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
 
       <footer className="mt-20 border-t border-border/70 bg-secondary/50">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="font-display text-base text-foreground">{SHOP_NAME}</p>
           <p className="flex items-center gap-2 whitespace-pre-line">
             <Heart className="size-4 shrink-0 text-primary" aria-hidden />
             {SHOP_SLOGAN}
           </p>
+          <div className="flex items-center gap-4">
+            <a
+              href={SHOP_PHONE_HREF}
+              className="flex items-center gap-2 transition-colors hover:text-foreground"
+            >
+              <Phone className="size-4 text-primary" aria-hidden />
+              <span className="text-sm">+92 332 998643</span>
+            </a>
+            <a
+              href={SHOP_INSTAGRAM_HREF}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 transition-colors hover:text-foreground"
+            >
+              <Instagram className="size-4 text-primary" aria-hidden />
+              <span className="text-sm">@biba_crochet.pk</span>
+            </a>
+          </div>
         </div>
       </footer>
     </div>
