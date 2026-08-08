@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Heart, Instagram, Phone, ShoppingBag } from "lucide-react";
 import type { ReactNode } from "react";
 
+import logoAsset from "@/assets/biba-logo.png.asset.json";
 import { FloatingWhatsapp } from "@/components/FloatingWhatsapp";
 import { SaleBanner } from "@/components/SaleBanner";
 import { useCart } from "@/lib/cart";
@@ -22,9 +23,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <Link to="/" className="group flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-primary/12 text-primary">
-              <Heart className="size-5" aria-hidden />
-            </span>
+            <img
+              src={logoAsset.url}
+              alt="Biba Crochet logo"
+              width={44}
+              height={44}
+              className="size-11 rounded-full object-cover shadow-[var(--shadow-soft)] transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105"
+            />
             <span className="leading-tight">
               <span className="block font-display text-lg font-semibold tracking-tight">
                 {SHOP_NAME}
