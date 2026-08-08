@@ -213,3 +213,42 @@
     transition: none;
   }
 }
+
+@keyframes biba-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@utility animate-float {
+  animation: biba-float 3.2s ease-in-out infinite;
+}
+
+@keyframes biba-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.62 0.16 150 / 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px oklch(0.62 0.16 150 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.62 0.16 150 / 0);
+  }
+}
+
+@utility animate-ring {
+  animation: biba-ring 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-ring,
+  .animate-soft-pulse,
+  .animate-fade-in {
+    animation: none;
+  }
+}
