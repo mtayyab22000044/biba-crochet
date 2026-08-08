@@ -64,20 +64,32 @@ function OrderConfirmationPage() {
             <div className="mt-4 space-y-1 text-sm text-muted-foreground">
               <p>{order.name}</p>
               <p>{order.phone}</p>
+              {order.email && <p>{order.email}</p>}
               <p>{order.address}</p>
+              {order.paymentMethod && (
+                <p className="capitalize">
+                  Payment: {order.paymentMethod === "cod" ? "Cash on delivery" : order.paymentMethod}
+                  {order.transactionId ? ` · ${order.transactionId}` : ""}
+                </p>
+              )}
             </div>
           </div>
         )}
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {order && (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline" size="lg" className="transition-transform duration-300 hover:scale-[1.03]">
               <a
                 href={buildWhatsappUrl({
                   name: order.name,
+                  phone: order.phone,
                   address: order.address,
                   lines: order.lines,
+                  subtotal: order.subtotal,
+                  shipping: order.shipping,
                   total: order.total,
+                  paymentMethod: order.paymentMethod,
+                  orderId: order.id,
                 })}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -87,6 +99,7 @@ function OrderConfirmationPage() {
               </a>
             </Button>
           )}
+
           <Button asChild size="lg">
             <Link to="/">Continue shopping</Link>
           </Button>
