@@ -166,7 +166,7 @@ function CheckoutPage() {
         total,
         paymentMethod: payment,
         orderId,
-        whatsappNumber: settings?.whatsapp_number,
+        ...(settings?.whatsapp_number ? { whatsappNumber: settings.whatsapp_number } : {}),
       }),
       "_blank",
       "noopener,noreferrer",
