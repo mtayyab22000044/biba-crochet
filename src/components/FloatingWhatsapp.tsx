@@ -16,7 +16,7 @@ export function FloatingWhatsapp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="fixed right-4 bottom-4 z-50 flex size-13 items-center justify-center rounded-full bg-[oklch(0.62_0.16_150)] text-white shadow-[var(--shadow-lift)] transition-transform duration-300 hover:scale-110 active:scale-95 sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-4 z-50 flex size-13 animate-float items-center justify-center rounded-full bg-[oklch(0.62_0.16_150)] text-white shadow-[var(--shadow-lift)] transition-transform duration-300 hover:scale-110 active:scale-95 sm:right-6 sm:bottom-6"
     >
       <MessageCircle className="size-6" aria-hidden />
     </a>
