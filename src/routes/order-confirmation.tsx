@@ -31,8 +31,8 @@ function OrderConfirmationPage() {
 
   return (
     <SiteLayout>
-      <div className="mx-auto w-full max-w-2xl px-5 py-16 text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary/12 text-primary">
+      <div className="mx-auto w-full max-w-2xl animate-fade-in px-5 py-16 text-center">
+        <span className="mx-auto flex size-16 animate-soft-pulse items-center justify-center rounded-full bg-primary/12 text-primary">
           <Heart className="size-8" aria-hidden />
         </span>
         <h1 className="mt-6 text-3xl sm:text-4xl">Thank you for your order! ❤️</h1>
@@ -44,6 +44,7 @@ function OrderConfirmationPage() {
           <div className="mt-10 rounded-2xl border border-border/70 bg-card p-6 text-left shadow-[var(--shadow-soft)]">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Order reference</p>
             <p className="font-display text-lg">{order.id.slice(0, 8).toUpperCase()}</p>
+
 
             <ul className="mt-5 space-y-2 text-sm">
               {order.lines.map((line) => (
