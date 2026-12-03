@@ -10,7 +10,7 @@ export default defineTool({
   inputSchema: {
     product_id: z.string().uuid().describe("Product ID returned by list_products."),
   },
-  annotations: { readOnlyHint: true, openWorldHint: false, untrustedContentHint: true },
+  annotations: { readOnlyHint: true, openWorldHint: false },
   handler: async ({ product_id }, ctx) => {
     if (!ctx.isAuthenticated()) {
       return {

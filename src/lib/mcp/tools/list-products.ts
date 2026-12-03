@@ -12,7 +12,7 @@ export default defineTool({
   inputSchema: {
     category: z.enum(PRODUCT_CATEGORIES).optional().describe("Optional category to browse."),
   },
-  annotations: { readOnlyHint: true, openWorldHint: false, untrustedContentHint: true },
+  annotations: { readOnlyHint: true, openWorldHint: false },
   handler: async ({ category }, ctx) => {
     if (!ctx.isAuthenticated()) {
       return {
